@@ -168,6 +168,12 @@
             },
             "bat_model": {
                 "name": "Model"
+            },
+            "bat_nominal_capacity": {
+                "name": "Capacitat nominal"
+            },
+            "bat_nominal_energy": {
+                "name": "Energia nominal"
             }
         },
         "button": {

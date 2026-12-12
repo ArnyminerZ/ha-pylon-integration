@@ -54,7 +54,8 @@ def build_snapshot(d: Path) -> dict:
         snap.setdefault("info", {})[str(n)] = {
             k: getattr(mod, k)
             for k in ("manufacturer", "model", "barcode", "fw_version", "hw_version", "spec",
-                      "cell_count", "max_charge_current", "max_discharge_current")
+                      "cell_count", "max_charge_current", "max_discharge_current",
+                      "nominal_capacity_ah", "nominal_energy_kwh")
         }
     for f in sorted(d.glob("bat_*.txt")):
         n = int(re.search(r"bat_(\d+)", f.name).group(1))

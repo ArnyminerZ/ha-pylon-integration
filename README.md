@@ -11,7 +11,7 @@ Connect your Pylontech US2000/US3000 battery stack directly to Home Assistant us
 - **Direct Serial Connection**: Reads battery data directly from the Console port.
 - **Home Assistant Native**: No MQTT or Docker containers required.
 - **Energy Dashboard Ready**: Includes calculated Energy (kWh) sensors for proper dashboard Integration.
-- **Per-Battery Monitoring**: Voltage, Min/Max Cell Voltage, Cell Voltage Difference, Min/Max Cell Temperature, Current, SOC, Remaining Capacity (Ah), Temperature, Status, and voltage/current/temperature protection states for each module.
+- **Per-Battery Monitoring**: Voltage, Min/Max Cell Voltage, Cell Voltage Difference, Min/Max Cell Temperature, Current, SOC, Remaining Capacity (Ah), Nominal Capacity/Energy, Temperature, Status, and voltage/current/temperature protection states for each module.
 - **Stack Overview**: Lowest and highest cell voltage and temperature across the whole stack, plus the BMS max charge and discharge current limits.
 - **Cell Imbalance**: The Cell Voltage Difference sensors (per battery and for the whole stack) are calculated by the integration as max cell voltage minus min cell voltage, in mV. The BMS does not report this value itself.
 - **Per-Battery Configuration**: Individually tune the capacity of each battery module (Number entity) to accurately compute total stored energy.
@@ -76,7 +76,7 @@ Starting with Home Assistant **2026.11**, HACS is called the **Marketplace**.
 7. Click **Submit**.
 
 ### Battery Capacity Configuration
-Instead of a global configuration, this integration provides a **Number Entity** for *each* detected battery module. Once the integration is added, navigate to the device page for each module to adjust its capacity (in kWh). This ensures that the integration accurately calculates the total stored energy across batteries of different sizes.
+Instead of a global configuration, this integration provides a **Number Entity** for *each* detected battery module. Once the integration is added, navigate to the device page for each module to adjust its capacity (in kWh). New modules default to the nominal energy the module reports itself (e.g. `48V/50AH` = 2.4 kWh); the configured default is only used when the module doesn't report one. Values already saved for existing modules are kept. This ensures that the integration accurately calculates the total stored energy across batteries of different sizes.
 
 ### Hardware Configuration
 Ensure your battery DIP switches are configured correctly for communication. For US2000/US3000, **all DIP switches OFF** selects the default baud rate of **115200**.

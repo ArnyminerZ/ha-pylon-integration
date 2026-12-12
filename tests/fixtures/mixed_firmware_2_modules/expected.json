@@ -9,6 +9,8 @@
       "max_charge_current": 102.0,
       "max_discharge_current": 100.0,
       "model": "US2KBPL",
+      "nominal_capacity_ah": 50.0,
+      "nominal_energy_kwh": 2.4,
       "spec": "48V/50AH"
     },
     "2": {
@@ -20,6 +22,8 @@
       "max_charge_current": 102.0,
       "max_discharge_current": 100.0,
       "model": "US2KBPL",
+      "nominal_capacity_ah": 50.0,
+      "nominal_energy_kwh": 2.4,
       "spec": "48V/50AH"
     }
   }

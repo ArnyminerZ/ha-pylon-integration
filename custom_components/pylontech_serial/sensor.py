@@ -161,6 +161,8 @@ async def async_setup_entry(
             entities.append(PylontechBatterySensor(coordinator, unique_id_prefix, bat_id, "fw_version", None, None, "fw_version", entity_category=D))
             entities.append(PylontechBatterySensor(coordinator, unique_id_prefix, bat_id, "spec", None, None, "spec", entity_category=D))
             entities.append(PylontechBatterySensor(coordinator, unique_id_prefix, bat_id, "cell_count", None, None, "cell_count", entity_category=D))
+            entities.append(PylontechBatterySensor(coordinator, unique_id_prefix, bat_id, "nominal_capacity", "Ah", None, "nominal_capacity_ah", entity_category=D))
+            entities.append(PylontechBatterySensor(coordinator, unique_id_prefix, bat_id, "nominal_energy", UnitOfEnergy.KILO_WATT_HOUR, SensorDeviceClass.ENERGY_STORAGE, "nominal_energy_kwh", entity_category=D))
             entities.append(PylontechBatterySensor(coordinator, unique_id_prefix, bat_id, "max_charge_current", UnitOfElectricCurrent.AMPERE, SensorDeviceClass.CURRENT, "max_charge_current", entity_category=D))
             entities.append(PylontechBatterySensor(coordinator, unique_id_prefix, bat_id, "max_discharge_current", UnitOfElectricCurrent.AMPERE, SensorDeviceClass.CURRENT, "max_discharge_current", entity_category=D))
 

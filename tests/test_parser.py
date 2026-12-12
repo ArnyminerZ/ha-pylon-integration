@@ -92,3 +92,14 @@ def test_parse_info_module_identity():
     b = PylontechParser.parse_info(raw, PylontechBattery(2, 0, 0, 0, 0, "", 0, "", 0))
     assert (b.model, b.barcode, b.fw_version, b.hw_version) == ("US2KBPL", "PPTBH02400710243", "B66.6", "PHANTOMSAV10R03")
     assert (b.spec, b.cell_count) == ("48V/50AH", 15)
+
+
+def test_nominal_capacity_from_spec():
+    b = PylontechBattery(1, 0, 0, 0, 0, "", 0, "", 0)
+    assert (b.nominal_capacity_ah, b.nominal_energy_kwh) == (None, None)
+    b.spec = "48V/50AH"
+    assert (b.nominal_capacity_ah, b.nominal_energy_kwh) == (50.0, 2.4)
+    b.spec = "48V / 100Ah"
+    assert (b.nominal_capacity_ah, b.nominal_energy_kwh) == (100.0, 4.8)
+    b.spec = "garbage"
+    assert b.nominal_capacity_ah is None

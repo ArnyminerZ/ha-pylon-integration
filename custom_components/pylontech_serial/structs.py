@@ -1,4 +1,5 @@
 from dataclasses import dataclass, field
+import re
 from typing import List, Optional
 
 @dataclass
@@ -38,6 +39,25 @@ class PylontechBattery:
         if self.cell_voltage_min is None or self.cell_voltage_max is None:
             return None
         return round((self.cell_voltage_max - self.cell_voltage_min) * 1000)
+
+    def _parse_spec(self):
+        """Return (volts, amp-hours) from a 'Specification' such as '48V/50AH', or None."""
+        if not self.spec:
+            return None
+        m = re.search(r"(\d+(?:\.\d+)?)\s*V\s*/\s*(\d+(?:\.\d+)?)\s*AH", self.spec, re.IGNORECASE)
+        return (float(m.group(1)), float(m.group(2))) if m else None
+
+    @property
+    def nominal_capacity_ah(self) -> Optional[float]:
+        """Nominal capacity in Ah, from the 'info' Specification."""
+        parsed = self._parse_spec()
+        return parsed[1] if parsed else None
+
+    @property
+    def nominal_energy_kwh(self) -> Optional[float]:
+        """Nominal energy in kWh (nominal voltage x nominal capacity)."""
+        parsed = self._parse_spec()
+        return round(parsed[0] * parsed[1] / 1000, 3) if parsed else None
 
 @dataclass
 class PylontechSystem:
