@@ -43,6 +43,12 @@
     },
     "entity": {
         "sensor": {
+            "sys_cell_volt_max": {
+                "name": "Max Cell Voltage"
+            },
+            "sys_cell_volt_min": {
+                "name": "Min Cell Voltage"
+            },
             "sys_cycles": {
                 "name": "Cycles"
             },
@@ -102,6 +108,12 @@
             },
             "bat_raw": {
                 "name": "Raw Data"
+            },
+            "bat_cell_volt_max": {
+                "name": "Max Cell Voltage"
+            },
+            "bat_cell_volt_min": {
+                "name": "Min Cell Voltage"
             },
             "bat_soc": {
                 "name": "SOC"
