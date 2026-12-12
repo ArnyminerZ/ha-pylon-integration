@@ -114,8 +114,9 @@ class PylontechParser:
         return int(match.group(1)) / 1000.0 if match else None
 
     @staticmethod
-    def parse_info(raw_text: str, system: PylontechSystem) -> PylontechSystem:
-        """Parses 'info' command output."""
+    def parse_info(raw_text: str, target: PylontechBattery) -> PylontechBattery:
+        """Parses 'info <id>' command output into a module."""
+        system = target
         lines = raw_text.splitlines()
         for line in lines:
             if ":" in line:
@@ -136,6 +137,7 @@ class PylontechParser:
                 
                 if "manufacturer" in key: system.manufacturer = val
                 if "device name" in key or "model" in key: system.model = val
+                if "board version" in key: system.hw_version = val
                 if "main soft" in key or "sw_version" in key: system.fw_version = val
                 if "barcode" in key: system.barcode = val
                 if "specification" in key: system.spec = val

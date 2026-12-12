@@ -55,12 +55,6 @@
             "sys_cell_temp_min": {
                 "name": "Min Cell Temperature"
             },
-            "sys_max_charge_current": {
-                "name": "Max Charge Current"
-            },
-            "sys_max_discharge_current": {
-                "name": "Max Discharge Current"
-            },
             "sys_cycles": {
                 "name": "Cycles"
             },
@@ -78,18 +72,6 @@
             },
             "sys_power": {
                 "name": "Power"
-            },
-            "sys_cell_count": {
-                "name": "Cell Count"
-            },
-            "sys_fw_version": {
-                "name": "Firmware Version"
-            },
-            "sys_spec": {
-                "name": "Specification"
-            },
-            "sys_barcode": {
-                "name": "Barcode"
             },
             "sys_bms_time": {
                 "name": "BMS Time"
@@ -165,6 +147,27 @@
             },
             "bat_cell_volt_diff": {
                 "name": "Cell Voltage Difference"
+            },
+            "bat_max_charge_current": {
+                "name": "Max Charge Current"
+            },
+            "bat_max_discharge_current": {
+                "name": "Max Discharge Current"
+            },
+            "bat_cell_count": {
+                "name": "Cell Count"
+            },
+            "bat_fw_version": {
+                "name": "Firmware Version"
+            },
+            "bat_spec": {
+                "name": "Specification"
+            },
+            "bat_serial": {
+                "name": "Barcode"
+            },
+            "bat_model": {
+                "name": "Model"
             }
         },
         "button": {
