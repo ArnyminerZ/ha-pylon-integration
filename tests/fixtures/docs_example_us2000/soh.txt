@@ -1,0 +1,22 @@
+soh
+@
+Power   1
+Battery    Voltage    SOHCount   SOHStatus 
+0          3378       0          Normal    
+1          3378       0          Normal    
+2          3378       0          Normal    
+3          3377       0          Normal    
+4          3378       0          Normal    
+5          3378       0          Normal    
+6          3377       0          Normal    
+7          3378       0          Normal    
+8          3377       0          Normal    
+9          3378       0          Normal    
+10         3379       0          Normal    
+11         3378       0          Normal    
+12         3378       0          Normal    
+13         3378       0          Normal    
+14         3379       0          Normal    
+Command completed successfully
+$$
+pylon>

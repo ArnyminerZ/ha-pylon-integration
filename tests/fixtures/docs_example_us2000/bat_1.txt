@@ -1,0 +1,21 @@
+bat
+@
+Battery  Volt     Curr     Tempr    Base State   Volt. State  Curr. State  Temp. State  Coulomb     
+0        3379     4076     14000    Charge       Normal       Normal       Normal        89%      42586 mAH
+1        3379     4076     14000    Charge       Normal       Normal       Normal        89%      42586 mAH
+2        3379     4076     14000    Charge       Normal       Normal       Normal        89%      42586 mAH
+3        3379     4076     14000    Charge       Normal       Normal       Normal        89%      42586 mAH
+4        3381     4076     14000    Charge       Normal       Normal       Normal        89%      42586 mAH
+5        3378     4076     14000    Charge       Normal       Normal       Normal        89%      42586 mAH
+6        3378     4076     14000    Charge       Normal       Normal       Normal        89%      42586 mAH
+7        3378     4076     14000    Charge       Normal       Normal       Normal        89%      42586 mAH
+8        3380     4076     14000    Charge       Normal       Normal       Normal        89%      42586 mAH
+9        3379     4076     14000    Charge       Normal       Normal       Normal        89%      42586 mAH
+10       3380     4076     13000    Charge       Normal       Normal       Normal        89%      42586 mAH
+11       3380     4076     13000    Charge       Normal       Normal       Normal        89%      42586 mAH
+12       3378     4076     13000    Charge       Normal       Normal       Normal        89%      42586 mAH
+13       3380     4076     13000    Charge       Normal       Normal       Normal        89%      42586 mAH
+14       3380     4076     13000    Charge       Normal       Normal       Normal        89%      42586 mAH
+Command completed successfully
+$$
+pylon>
