@@ -49,12 +49,6 @@
             "sys_cell_volt_min": {
                 "name": "Min Cell Voltage"
             },
-            "sys_cell_volt_max": {
-                "name": "Max Cell Voltage"
-            },
-            "sys_cell_volt_min": {
-                "name": "Min Cell Voltage"
-            },
             "sys_cell_temp_max": {
                 "name": "Max Cell Temperature"
             },
@@ -133,12 +127,6 @@
             "bat_cell_volt_min": {
                 "name": "Min Cell Voltage"
             },
-            "bat_cell_volt_max": {
-                "name": "Max Cell Voltage"
-            },
-            "bat_cell_volt_min": {
-                "name": "Min Cell Voltage"
-            },
             "bat_cell_temp_max": {
                 "name": "Max Cell Temperature"
             },
@@ -171,6 +159,12 @@
             },
             "bat_volt": {
                 "name": "Voltage"
+            },
+            "sys_cell_volt_diff": {
+                "name": "Cell Voltage Difference"
+            },
+            "bat_cell_volt_diff": {
+                "name": "Cell Voltage Difference"
             }
         },
         "button": {

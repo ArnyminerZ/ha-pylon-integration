@@ -21,6 +21,13 @@ class PylontechBattery:
     temp_state: Optional[str] = None  # Temp.St column of 'pwr'
     remaining_capacity: Optional[float] = None  # Coulomb (mAH) from 'bat <id>', in Ah
 
+    @property
+    def cell_voltage_diff(self) -> Optional[int]:
+        """Cell imbalance (max - min cell voltage) in mV. Not reported by the BMS."""
+        if self.cell_voltage_min is None or self.cell_voltage_max is None:
+            return None
+        return round((self.cell_voltage_max - self.cell_voltage_min) * 1000)
+
 @dataclass
 class PylontechSystem:
     voltage: float
@@ -61,6 +68,13 @@ class PylontechSystem:
     raw: str = ""
     
     batteries: List[PylontechBattery] = field(default_factory=list)
+
+    @property
+    def cell_voltage_diff(self) -> Optional[int]:
+        """Cell imbalance (max - min cell voltage) in mV. Not reported by the BMS."""
+        if self.cell_voltage_min is None or self.cell_voltage_max is None:
+            return None
+        return round((self.cell_voltage_max - self.cell_voltage_min) * 1000)
 
     @property
     def battery_count(self) -> int:

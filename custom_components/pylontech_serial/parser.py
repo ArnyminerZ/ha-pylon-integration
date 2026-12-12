@@ -92,7 +92,7 @@ class PylontechParser:
         current_system.raw = raw_text
         
         if valid_lines > 0:
-            current_system.voltage = round(total_voltage / valid_lines, 2)
+            current_system.voltage = round(total_voltage / valid_lines, 3)
             current_system.current = round(total_current, 2)
             current_system.soc = round(total_soc / valid_lines, 1)
             current_system.cell_voltage_min = min(b.cell_voltage_min for b in batteries)

@@ -49,12 +49,6 @@
             "sys_cell_volt_min": {
                 "name": "Voltatge mínim de cel·la"
             },
-            "sys_cell_volt_max": {
-                "name": "Voltatge màxim de cel·la"
-            },
-            "sys_cell_volt_min": {
-                "name": "Voltatge mínim de cel·la"
-            },
             "sys_cell_temp_max": {
                 "name": "Temperatura màxima de cel·la"
             },
@@ -133,12 +127,6 @@
             "bat_cell_volt_min": {
                 "name": "Voltatge mínim de cel·la"
             },
-            "bat_cell_volt_max": {
-                "name": "Voltatge màxim de cel·la"
-            },
-            "bat_cell_volt_min": {
-                "name": "Voltatge mínim de cel·la"
-            },
             "bat_cell_temp_max": {
                 "name": "Temperatura màxima de cel·la"
             },
@@ -171,6 +159,12 @@
             },
             "bat_volt": {
                 "name": "Voltatge"
+            },
+            "sys_cell_volt_diff": {
+                "name": "Diferència de tensió entre cel·les"
+            },
+            "bat_cell_volt_diff": {
+                "name": "Diferència de tensió entre cel·les"
             }
         },
         "button": {
