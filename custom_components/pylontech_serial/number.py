@@ -43,7 +43,14 @@ class PylontechBatteryCapacityNumber(PylontechBatteryEntity, RestoreNumber):
         self._attr_native_step = 0.1
         self._attr_mode = NumberMode.BOX
         
-        self._attr_native_value = coordinator.default_capacity
+        self._attr_native_value = self._default_capacity()
+
+    def _default_capacity(self) -> float:
+        """Nominal energy reported by the module itself, else the configured default."""
+        for b in (self.coordinator.data.batteries if self.coordinator.data else []):
+            if b.sys_id == self._bat_id and b.nominal_energy_kwh:
+                return b.nominal_energy_kwh
+        return self.coordinator.default_capacity
 
     async def async_added_to_hass(self) -> None:
         """Handle entity which will be added."""
@@ -52,7 +59,7 @@ class PylontechBatteryCapacityNumber(PylontechBatteryEntity, RestoreNumber):
         if last_number_data is not None and last_number_data.native_value is not None:
             self._attr_native_value = last_number_data.native_value
         else:
-            self._attr_native_value = self.coordinator.default_capacity
+            self._attr_native_value = self._default_capacity()
         
         self.coordinator.set_battery_capacity(self._bat_id, self._attr_native_value)
 
