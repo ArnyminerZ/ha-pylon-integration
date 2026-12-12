@@ -1,0 +1,54 @@
+stat
+@
+Device address           1
+Data Items      :     1689
+HisData Items   :     1794
+MiscData Items  :     6230
+Charge Cnt.     :     4681
+Discharge Cnt.  :        0
+Charge Times    :     1150
+Status Cnt.     :     4680
+Idle Times      :    23858
+COC Times       :        0
+DOC Times       :        0
+COCA Times      :        0
+DOCA Times      :        0
+SC Times        :       12
+Bat OV Times    :       56
+Bat HV Times    :     5832
+Bat LV Times    :        0
+Bat UV Times    :        0
+Bat SLP Times   :        0
+Pwr OV Times    :     4688
+Pwr HV Times    :     6734
+Pwr LV Times    :        0
+Pwr UV Times    :        0
+Pwr SLP Times   :        0
+COT Times       :        0
+CUT Times       :        0
+DOT Times       :        0
+DUT Times       :        0
+CHT Times       :        0
+CLT Times       :        0
+DHT Times       :        0
+DLT Times       :        0
+Shut Times      :      329
+Reset Times     :       67
+RV Times        :        0
+Input OV Times  :        0
+SOH Times       :        0
+BMICERR Times   :        0
+CYCLE Times     :      430
+Pwr Percent     :       89
+Pwr Coulomb     : 153311400
+Dsg Cap         : 21506462
+HT@0.5C Cnt     :        0
+LT@0.5C Cnt     :        0
+HT Cnt          :        0
+LT Cnt          :        0
+LV Cnt          :       76
+LifeWarn Times  :        0
+LifeAlarm Times :        0
+Command completed successfully
+$$
+pylon>

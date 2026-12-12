@@ -1,0 +1,26 @@
+{
+  "info": {
+    "1": {
+      "barcode": "HPTBH02341922530",
+      "cell_count": 15,
+      "fw_version": "B67.13.0.0",
+      "hw_version": "PHANTOMSAV10R03",
+      "manufacturer": "Pylon",
+      "max_charge_current": 102.0,
+      "max_discharge_current": 100.0,
+      "model": "US2KBPL",
+      "spec": "48V/50AH"
+    },
+    "2": {
+      "barcode": "PPTBH02400710243",
+      "cell_count": 15,
+      "fw_version": "B66.6",
+      "hw_version": "PHANTOMSAV10R03",
+      "manufacturer": "Pylon",
+      "max_charge_current": 102.0,
+      "max_discharge_current": 100.0,
+      "model": "US2KBPL",
+      "spec": "48V/50AH"
+    }
+  }
+}

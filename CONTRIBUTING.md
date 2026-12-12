@@ -72,3 +72,16 @@ We welcome translations to make this integration accessible to everyone!
 1. Create a Pull Request with your changes.
 2. If adding a device, include the `lsusb` output.
 3. If adding a translation, mention the language you are adding.
+
+## Tests and hardware captures
+
+Parser tests run with `pip install -r requirements-test.txt && python -m pytest tests` and on every push/PR (`.github/workflows/tests.yaml`).
+
+`tests/test_fixtures.py` parses the raw BMS responses stored in `tests/fixtures/<setup>/` and compares them with that setup's `expected.json`. To add a capture from your own battery stack:
+
+1. Stop Home Assistant (or disable the integration) so the serial port is free.
+2. `pip install pyserial && python scripts/capture_fixtures.py /dev/ttyUSB0 <setup_name>` (add `--redact-barcodes` to mask serial numbers).
+3. `python -m pytest tests --update-snapshots`, then **review `expected.json` by hand**: it must match what your hardware really reports, since it becomes the reference.
+4. Commit the new `tests/fixtures/<setup_name>/` folder.
+
+If a parser change is intentional, regenerate with `--update-snapshots` and check the `expected.json` diff.

@@ -19,6 +19,7 @@ def _load(name):
 
 PylontechBattery = _load("structs").PylontechBattery
 PylontechParser = _load("parser").PylontechParser
+PylontechSystem = sys.modules["pylontech_serial.structs"].PylontechSystem
 
 OLD = (
     "Power Volt   Curr   Tempr  Tlow   Thigh  Vlow   Vhigh  Base.St  Volt.St  Curr.St  Temp.St  Coulomb  Time                 B.V.St   B.T.St\n"
