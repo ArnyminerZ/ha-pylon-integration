@@ -3,7 +3,7 @@ import logging
 import serialx
 import time
 import threading
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
@@ -27,6 +27,7 @@ class PylontechCoordinator(DataUpdateCoordinator):
         
         # Energy calculation state
         self.last_update_time = None
+        self.command_log = {}  # key -> last raw response of each command, for diagnostics
         self._module_info = {}  # sys_id -> PylontechBattery with 'info <id>' data
         self.system_energy_in = 0.0
         self.system_energy_out = 0.0
@@ -39,6 +40,14 @@ class PylontechCoordinator(DataUpdateCoordinator):
             name=DOMAIN,
             update_interval=timedelta(seconds=poll_interval),
         )
+
+    def _record(self, key: str, command: str, raw: str):
+        """Remember the last raw response of a command (exposed by diagnostics)."""
+        self.command_log[key] = {
+            "command": command,
+            "raw": raw,
+            "at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        }
 
     def _open_serial(self):
         if self.serial is None:
@@ -130,6 +139,7 @@ class PylontechCoordinator(DataUpdateCoordinator):
             ser.write(f"info {bat_id}\n".encode("ascii"))
             time.sleep(1.0)
             raw = ser.readall().decode('ascii', errors='ignore')
+            self._record(f"info_{bat_id}", f"info {bat_id}", raw)
             info = PylontechParser.parse_info(raw, PylontechBattery(bat_id, 0, 0, 0, 0, "", 0, "", 0))
             if info.barcode or info.model:
                 self._module_info[bat_id] = info
@@ -154,6 +164,8 @@ class PylontechCoordinator(DataUpdateCoordinator):
                     time.sleep(1.0)
                     raw_data_pwr = ser.readall().decode('ascii', errors='ignore')
 
+                self._record("pwr", "pwr", raw_data_pwr)
+
                 if "Power Volt" not in raw_data_pwr:
                      raise UpdateFailed("Did not receive valid 'pwr' response.")
 
@@ -163,6 +175,7 @@ class PylontechCoordinator(DataUpdateCoordinator):
                         ser.write(f"bat {bat.sys_id}\n".encode("ascii"))
                         time.sleep(1.0)
                         raw_data_bat = ser.readall().decode('ascii', errors='ignore')
+                        self._record(f"bat_{bat.sys_id}", f"bat {bat.sys_id}", raw_data_bat)
                         bat_capacity[bat.sys_id] = PylontechParser.parse_bat(raw_data_bat)
                     except (OSError, serialx.SerialException, AssertionError):
                         raise
@@ -174,12 +187,14 @@ class PylontechCoordinator(DataUpdateCoordinator):
                 ser.write(b"stat\n")
                 time.sleep(1.0)
                 raw_data_stat = ser.readall().decode('ascii', errors='ignore')
+                self._record("stat", "stat", raw_data_stat)
 
                 # 3. TIME
                 _LOGGER.debug("Sending 'time' command")
                 ser.write(b"time\n")
                 time.sleep(0.5)
                 raw_data_time = ser.readall().decode('ascii', errors='ignore')
+                self._record("time", "time", raw_data_time)
 
                 # Prepare System Object
                 # Reuse existing if possible to keep energy counters? 

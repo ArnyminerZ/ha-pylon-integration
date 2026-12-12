@@ -97,3 +97,4 @@ To track your battery usage in the Energy Dashboard:
 ## Troubleshooting
 - **No data?**: Check that the correct serial port is selected and that the cable is plugged into the **Console** port of the Master battery (not CAN/RS485 unless using a specific adapter).
 - **Permissions**: If running Home Assistant Core in Docker (not OS), ensure the device is passed through (`--device /dev/ttyUSB0`).
+- **Reporting a problem**: Open **Settings → Devices & services → Pylontech Serial → ⋮ → Download diagnostics** and attach the file to your issue. It contains the last raw response of every command (`pwr`, `info`, `bat`, `stat`, `time`), what the integration could and could not parse from each, and the measurements. Serial numbers (barcodes) and the serial port path are removed before the file is created; check the file before sharing it if you are unsure.
