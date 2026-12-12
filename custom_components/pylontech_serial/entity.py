@@ -24,10 +24,14 @@ class PylontechBatteryEntity(CoordinatorEntity):
     def __init__(self, coordinator, bat_id: int):
         super().__init__(coordinator)
         self._bat_id = bat_id
+        info = next((b for b in (coordinator.data.batteries if coordinator.data else []) if b.sys_id == bat_id), None)
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, f"battery_{bat_id}")},
             name=f"Pylontech Module {bat_id}",
             manufacturer="Pylontech",
-            model="US Module",
+            model=(info.model if info and info.model else "US Module"),
+            serial_number=info.barcode if info else None,
+            sw_version=info.fw_version if info else None,
+            hw_version=info.hw_version if info else None,
             via_device=(DOMAIN, "system"),
         )

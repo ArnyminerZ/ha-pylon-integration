@@ -21,6 +21,17 @@ class PylontechBattery:
     temp_state: Optional[str] = None  # Temp.St column of 'pwr'
     remaining_capacity: Optional[float] = None  # Coulomb (mAH) from 'bat <id>', in Ah
 
+    # 'info <id>' data, specific to this module
+    manufacturer: Optional[str] = None
+    model: Optional[str] = None  # Device name
+    barcode: Optional[str] = None  # Serial number
+    fw_version: Optional[str] = None  # Main Soft version
+    hw_version: Optional[str] = None  # Board version
+    spec: Optional[str] = None
+    cell_count: Optional[int] = None
+    max_charge_current: Optional[float] = None  # A
+    max_discharge_current: Optional[float] = None  # A
+
     @property
     def cell_voltage_diff(self) -> Optional[int]:
         """Cell imbalance (max - min cell voltage) in mV. Not reported by the BMS."""
@@ -38,14 +49,6 @@ class PylontechSystem:
     energy_out: float
     energy_stored: float
     
-    # Info Command Data
-    cell_count: Optional[int] = None
-    spec: Optional[str] = None
-    barcode: Optional[str] = None
-    fw_version: Optional[str] = None
-    manufacturer: Optional[str] = None
-    model: Optional[str] = None
-    
     # Time Command Data
     bms_time: Optional[str] = None
     
@@ -60,10 +63,6 @@ class PylontechSystem:
     # Lowest / highest cell temperature across all modules (°C)
     cell_temp_min: Optional[float] = None
     cell_temp_max: Optional[float] = None
-
-    # Info Command Data: charge / discharge current limits (A, both positive)
-    max_charge_current: Optional[float] = None
-    max_discharge_current: Optional[float] = None
 
     raw: str = ""
     

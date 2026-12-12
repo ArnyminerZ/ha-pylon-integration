@@ -118,17 +118,6 @@ async def async_setup_entry(
         state_class=SensorStateClass.MEASUREMENT,
         precision=0
     ))
-    # Charge / Discharge current limits (System, from 'info')
-    entities.append(PylontechSystemSensor(
-        coordinator, unique_id_prefix, "sys_max_charge_current",
-        UnitOfElectricCurrent.AMPERE, SensorDeviceClass.CURRENT, "max_charge_current",
-        entity_category=EntityCategory.DIAGNOSTIC
-    ))
-    entities.append(PylontechSystemSensor(
-        coordinator, unique_id_prefix, "sys_max_discharge_current",
-        UnitOfElectricCurrent.AMPERE, SensorDeviceClass.CURRENT, "max_discharge_current",
-        entity_category=EntityCategory.DIAGNOSTIC
-    ))
     # Raw Data (System)
     entities.append(PylontechSystemSensor(
         coordinator, unique_id_prefix, "sys_raw", 
@@ -137,11 +126,6 @@ async def async_setup_entry(
         entity_registry_enabled_default=False
     ))
 
-    # Info Sensors (Diagnostic)
-    entities.append(PylontechSystemSensor(coordinator, unique_id_prefix, "sys_cell_count", None, None, "cell_count", entity_category=EntityCategory.DIAGNOSTIC))
-    entities.append(PylontechSystemSensor(coordinator, unique_id_prefix, "sys_fw_version", None, None, "fw_version", entity_category=EntityCategory.DIAGNOSTIC))
-    entities.append(PylontechSystemSensor(coordinator, unique_id_prefix, "sys_spec", None, None, "spec", entity_category=EntityCategory.DIAGNOSTIC))
-    entities.append(PylontechSystemSensor(coordinator, unique_id_prefix, "sys_barcode", None, None, "barcode", entity_category=EntityCategory.DIAGNOSTIC))
     entities.append(PylontechSystemSensor(coordinator, unique_id_prefix, "sys_bms_time", None, None, "bms_time", entity_category=EntityCategory.DIAGNOSTIC))
 
 
@@ -170,6 +154,16 @@ async def async_setup_entry(
             entities.append(PylontechBatterySensor(coordinator, unique_id_prefix, bat_id, "energy_stored", UnitOfEnergy.KILO_WATT_HOUR, SensorDeviceClass.ENERGY_STORAGE, "energy_stored"))
             entities.append(PylontechBatterySensor(coordinator, unique_id_prefix, bat_id, "status", None, None, "status"))
             
+            # Module info (Diagnostic, from 'info <id>')
+            D = EntityCategory.DIAGNOSTIC
+            entities.append(PylontechBatterySensor(coordinator, unique_id_prefix, bat_id, "model", None, None, "model", entity_category=D))
+            entities.append(PylontechBatterySensor(coordinator, unique_id_prefix, bat_id, "serial", None, None, "barcode", entity_category=D))
+            entities.append(PylontechBatterySensor(coordinator, unique_id_prefix, bat_id, "fw_version", None, None, "fw_version", entity_category=D))
+            entities.append(PylontechBatterySensor(coordinator, unique_id_prefix, bat_id, "spec", None, None, "spec", entity_category=D))
+            entities.append(PylontechBatterySensor(coordinator, unique_id_prefix, bat_id, "cell_count", None, None, "cell_count", entity_category=D))
+            entities.append(PylontechBatterySensor(coordinator, unique_id_prefix, bat_id, "max_charge_current", UnitOfElectricCurrent.AMPERE, SensorDeviceClass.CURRENT, "max_charge_current", entity_category=D))
+            entities.append(PylontechBatterySensor(coordinator, unique_id_prefix, bat_id, "max_discharge_current", UnitOfElectricCurrent.AMPERE, SensorDeviceClass.CURRENT, "max_discharge_current", entity_category=D))
+
             # Diagnostic
             entities.append(PylontechBatterySensor(coordinator, unique_id_prefix, bat_id, "raw", None, None, "raw", entity_category=EntityCategory.DIAGNOSTIC, entity_registry_enabled_default=False))
 
@@ -205,15 +199,6 @@ class PylontechSystemSensor(PylontechSystemEntity, SensorEntity):
     def device_class(self):
         return self._device_class
     
-    @property
-    def extra_state_attributes(self):
-        # Update device info dynamically if available in data
-        if self.coordinator.data and self.coordinator.data.model:
-             # This is a bit hacky, HA reads device_info mostly at setup.
-             # But we can try to return updated info via the registry if we wanted.
-             pass
-        return {}
-
 
 class PylontechBatterySensor(PylontechBatteryEntity, SensorEntity):
     """Representation of a Per-Battery Sensor."""

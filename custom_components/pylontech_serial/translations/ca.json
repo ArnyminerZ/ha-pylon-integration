@@ -55,12 +55,6 @@
             "sys_cell_temp_min": {
                 "name": "Temperatura mínima de cel·la"
             },
-            "sys_max_charge_current": {
-                "name": "Corrent màxim de càrrega"
-            },
-            "sys_max_discharge_current": {
-                "name": "Corrent màxim de descàrrega"
-            },
             "sys_cycles": {
                 "name": "Cicles"
             },
@@ -78,18 +72,6 @@
             },
             "sys_power": {
                 "name": "Potència"
-            },
-            "sys_cell_count": {
-                "name": "Nombre de Cel·les"
-            },
-            "sys_fw_version": {
-                "name": "Versió del Firmware"
-            },
-            "sys_spec": {
-                "name": "Especificació"
-            },
-            "sys_barcode": {
-                "name": "Codi de Barres"
             },
             "sys_bms_time": {
                 "name": "Hora BMS"
@@ -165,6 +147,27 @@
             },
             "bat_cell_volt_diff": {
                 "name": "Diferència de tensió entre cel·les"
+            },
+            "bat_max_charge_current": {
+                "name": "Corrent màxim de càrrega"
+            },
+            "bat_max_discharge_current": {
+                "name": "Corrent màxim de descàrrega"
+            },
+            "bat_cell_count": {
+                "name": "Nombre de Cel·les"
+            },
+            "bat_fw_version": {
+                "name": "Versió del Firmware"
+            },
+            "bat_spec": {
+                "name": "Especificació"
+            },
+            "bat_serial": {
+                "name": "Codi de Barres"
+            },
+            "bat_model": {
+                "name": "Model"
             }
         },
         "button": {
