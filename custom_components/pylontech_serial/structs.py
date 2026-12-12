@@ -12,6 +12,8 @@ class PylontechBattery:
     power: float
     raw: str
     energy_stored: float
+    cell_voltage_min: Optional[float] = None  # Vlow column of 'pwr' (V)
+    cell_voltage_max: Optional[float] = None  # Vhigh column of 'pwr' (V)
 
 @dataclass
 class PylontechSystem:
@@ -38,6 +40,10 @@ class PylontechSystem:
     cycles: Optional[int] = None
     soh: Optional[int] = None # System average or from stack stat
     
+    # Lowest / highest cell voltage across all modules (V)
+    cell_voltage_min: Optional[float] = None
+    cell_voltage_max: Optional[float] = None
+
     raw: str = ""
     
     batteries: List[PylontechBattery] = field(default_factory=list)

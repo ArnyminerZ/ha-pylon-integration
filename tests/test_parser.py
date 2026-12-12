@@ -47,3 +47,10 @@ def test_new_layout():
 def test_missing_percent_skipped():
     line = "1     50691  3806   17000  13000  14000  3378   3381   Charge   Normal   Normal   Normal   x  y  z\n"
     assert PylontechParser.parse_pwr(line).batteries == []
+
+
+def test_cell_voltage_min_max():
+    for raw in (OLD, NEW):
+        s = PylontechParser.parse_pwr(raw)
+        assert [(b.cell_voltage_min, b.cell_voltage_max) for b in s.batteries] == [(3.378, 3.381), (3.377, 3.38)]
+        assert (s.cell_voltage_min, s.cell_voltage_max) == (3.377, 3.381)

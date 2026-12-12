@@ -36,6 +36,10 @@ class PylontechParser:
                     voltage = int(parts[1]) / 1000.0
                     current = int(parts[2]) / 1000.0
                     temp = int(parts[3]) / 1000.0
+                    # Vlow/Vhigh (mV) sit at fixed positions in every known layout
+                    # (extra *.Id columns on newer firmware come after them).
+                    cell_min = int(parts[6]) / 1000.0
+                    cell_max = int(parts[7]) / 1000.0
                     # Coulomb (SOC) is the only token ending in '%'. Base.St is always
                     # 4 columns before it, regardless of firmware (older format:
                     # indexes 8/12, newer format with extra *.Id columns: 12/16).
@@ -57,7 +61,9 @@ class PylontechParser:
                         status=status,
                         power=power,
                         raw=line.strip(),
-                        energy_stored=0.0
+                        energy_stored=0.0,
+                        cell_voltage_min=cell_min,
+                        cell_voltage_max=cell_max,
                     )
                     batteries.append(bat)
                     
@@ -77,6 +83,8 @@ class PylontechParser:
             current_system.voltage = round(total_voltage / valid_lines, 2)
             current_system.current = round(total_current, 2)
             current_system.soc = round(total_soc / valid_lines, 1)
+            current_system.cell_voltage_min = min(b.cell_voltage_min for b in batteries)
+            current_system.cell_voltage_max = max(b.cell_voltage_max for b in batteries)
             current_system.power = round(current_system.voltage * current_system.current, 1)
         
         return current_system
