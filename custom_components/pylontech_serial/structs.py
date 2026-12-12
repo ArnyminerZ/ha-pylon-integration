@@ -14,6 +14,12 @@ class PylontechBattery:
     energy_stored: float
     cell_voltage_min: Optional[float] = None  # Vlow column of 'pwr' (V)
     cell_voltage_max: Optional[float] = None  # Vhigh column of 'pwr' (V)
+    cell_temp_min: Optional[float] = None  # Tlow column of 'pwr' (°C)
+    cell_temp_max: Optional[float] = None  # Thigh column of 'pwr' (°C)
+    voltage_state: Optional[str] = None  # Volt.St column of 'pwr'
+    current_state: Optional[str] = None  # Curr.St column of 'pwr'
+    temp_state: Optional[str] = None  # Temp.St column of 'pwr'
+    remaining_capacity: Optional[float] = None  # Coulomb (mAH) from 'bat <id>', in Ah
 
 @dataclass
 class PylontechSystem:
@@ -43,6 +49,14 @@ class PylontechSystem:
     # Lowest / highest cell voltage across all modules (V)
     cell_voltage_min: Optional[float] = None
     cell_voltage_max: Optional[float] = None
+
+    # Lowest / highest cell temperature across all modules (°C)
+    cell_temp_min: Optional[float] = None
+    cell_temp_max: Optional[float] = None
+
+    # Info Command Data: charge / discharge current limits (A, both positive)
+    max_charge_current: Optional[float] = None
+    max_discharge_current: Optional[float] = None
 
     raw: str = ""
     

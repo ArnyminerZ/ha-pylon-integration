@@ -94,6 +94,28 @@ async def async_setup_entry(
         UnitOfElectricPotential.VOLT, SensorDeviceClass.VOLTAGE, "cell_voltage_max",
         state_class=SensorStateClass.MEASUREMENT
     ))
+    # Min / Max cell temperature (System)
+    entities.append(PylontechSystemSensor(
+        coordinator, unique_id_prefix, "sys_cell_temp_min",
+        UnitOfTemperature.CELSIUS, SensorDeviceClass.TEMPERATURE, "cell_temp_min",
+        state_class=SensorStateClass.MEASUREMENT
+    ))
+    entities.append(PylontechSystemSensor(
+        coordinator, unique_id_prefix, "sys_cell_temp_max",
+        UnitOfTemperature.CELSIUS, SensorDeviceClass.TEMPERATURE, "cell_temp_max",
+        state_class=SensorStateClass.MEASUREMENT
+    ))
+    # Charge / Discharge current limits (System, from 'info')
+    entities.append(PylontechSystemSensor(
+        coordinator, unique_id_prefix, "sys_max_charge_current",
+        UnitOfElectricCurrent.AMPERE, SensorDeviceClass.CURRENT, "max_charge_current",
+        entity_category=EntityCategory.DIAGNOSTIC
+    ))
+    entities.append(PylontechSystemSensor(
+        coordinator, unique_id_prefix, "sys_max_discharge_current",
+        UnitOfElectricCurrent.AMPERE, SensorDeviceClass.CURRENT, "max_discharge_current",
+        entity_category=EntityCategory.DIAGNOSTIC
+    ))
     # Raw Data (System)
     entities.append(PylontechSystemSensor(
         coordinator, unique_id_prefix, "sys_raw", 
@@ -123,6 +145,12 @@ async def async_setup_entry(
             entities.append(PylontechBatterySensor(coordinator, unique_id_prefix, bat_id, "cell_volt_max", UnitOfElectricPotential.VOLT, SensorDeviceClass.VOLTAGE, "cell_voltage_max"))
             entities.append(PylontechBatterySensor(coordinator, unique_id_prefix, bat_id, "curr", UnitOfElectricCurrent.AMPERE, SensorDeviceClass.CURRENT, "current"))
             entities.append(PylontechBatterySensor(coordinator, unique_id_prefix, bat_id, "temp", UnitOfTemperature.CELSIUS, SensorDeviceClass.TEMPERATURE, "temperature"))
+            entities.append(PylontechBatterySensor(coordinator, unique_id_prefix, bat_id, "cell_temp_min", UnitOfTemperature.CELSIUS, SensorDeviceClass.TEMPERATURE, "cell_temp_min"))
+            entities.append(PylontechBatterySensor(coordinator, unique_id_prefix, bat_id, "cell_temp_max", UnitOfTemperature.CELSIUS, SensorDeviceClass.TEMPERATURE, "cell_temp_max"))
+            entities.append(PylontechBatterySensor(coordinator, unique_id_prefix, bat_id, "remaining_capacity", "Ah", None, "remaining_capacity"))
+            entities.append(PylontechBatterySensor(coordinator, unique_id_prefix, bat_id, "volt_state", None, None, "voltage_state", entity_category=EntityCategory.DIAGNOSTIC))
+            entities.append(PylontechBatterySensor(coordinator, unique_id_prefix, bat_id, "curr_state", None, None, "current_state", entity_category=EntityCategory.DIAGNOSTIC))
+            entities.append(PylontechBatterySensor(coordinator, unique_id_prefix, bat_id, "temp_state", None, None, "temp_state", entity_category=EntityCategory.DIAGNOSTIC))
             entities.append(PylontechBatterySensor(coordinator, unique_id_prefix, bat_id, "soc", PERCENTAGE, SensorDeviceClass.BATTERY, "soc"))
             entities.append(PylontechBatterySensor(coordinator, unique_id_prefix, bat_id, "power", UnitOfPower.WATT, SensorDeviceClass.POWER, "power"))
             entities.append(PylontechBatterySensor(coordinator, unique_id_prefix, bat_id, "energy_stored", UnitOfEnergy.KILO_WATT_HOUR, SensorDeviceClass.ENERGY_STORAGE, "energy_stored"))

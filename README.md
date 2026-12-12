@@ -9,8 +9,8 @@ Connect your Pylontech US2000/US3000 battery stack directly to Home Assistant us
 - **Direct Serial Connection**: Reads battery data directly from the Console port.
 - **Home Assistant Native**: No MQTT or Docker containers required.
 - **Energy Dashboard Ready**: Includes calculated Energy (kWh) sensors for proper dashboard Integration.
-- **Per-Battery Monitoring**: Voltage, Min/Max Cell Voltage, Current, SOC, Temperature, and Status for each module.
-- **Stack Cell Voltage**: Lowest and highest cell voltage across the whole stack, handy for spotting cell imbalance.
+- **Per-Battery Monitoring**: Voltage, Min/Max Cell Voltage, Min/Max Cell Temperature, Current, SOC, Remaining Capacity (Ah), Temperature, Status, and voltage/current/temperature protection states for each module.
+- **Stack Overview**: Lowest and highest cell voltage and temperature across the whole stack, plus the BMS max charge and discharge current limits.
 - **Per-Battery Configuration**: Individually tune the capacity of each battery module (Number entity) to accurately compute total stored energy.
 - **Diagnostics & Raw Data**: Track system health (SOH), cycle count, firmware version, and view raw serial responses for debugging.
 - **Time Synchronization**: Automatically or manually sync Home Assistant's time with your BMS internal clock.

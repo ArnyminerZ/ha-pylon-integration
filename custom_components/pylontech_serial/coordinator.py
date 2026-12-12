@@ -146,6 +146,8 @@ class PylontechCoordinator(DataUpdateCoordinator):
             try:
                 ser = self._prime_serial_channel()
 
+                bat_capacity = {}
+
                 # 1. PWR
                 _LOGGER.debug("Sending 'pwr' command")
                 ser.write(b"pwr\n")
@@ -159,6 +161,18 @@ class PylontechCoordinator(DataUpdateCoordinator):
 
                 if "Power Volt" not in raw_data_pwr:
                      raise UpdateFailed("Did not receive valid 'pwr' response.")
+
+                # 1b. BAT (remaining capacity, one query per module)
+                for bat in PylontechParser.parse_pwr(raw_data_pwr).batteries:
+                    try:
+                        ser.write(f"bat {bat.sys_id}\n".encode("ascii"))
+                        time.sleep(1.0)
+                        raw_data_bat = ser.readall().decode('ascii', errors='ignore')
+                        bat_capacity[bat.sys_id] = PylontechParser.parse_bat(raw_data_bat)
+                    except (OSError, serialx.SerialException, AssertionError):
+                        raise
+                    except Exception as e:
+                        _LOGGER.debug(f"Could not read 'bat {bat.sys_id}': {e}")
 
                 # 2. STAT
                 _LOGGER.debug("Sending 'stat' command")
@@ -195,7 +209,9 @@ class PylontechCoordinator(DataUpdateCoordinator):
                         barcode=info.barcode,
                         fw_version=info.fw_version,
                         manufacturer=info.manufacturer,
-                        model=info.model
+                        model=info.model,
+                        max_charge_current=info.max_charge_current,
+                        max_discharge_current=info.max_discharge_current
                     )
                 else:
                     system = PylontechSystem(0,0,0,0, self.system_energy_in, self.system_energy_out, 0)
@@ -205,6 +221,9 @@ class PylontechCoordinator(DataUpdateCoordinator):
                 PylontechParser.parse_stat(raw_data_stat, system)
                 PylontechParser.parse_time(raw_data_time, system)
                 
+                for bat in system.batteries:
+                    bat.remaining_capacity = bat_capacity.get(bat.sys_id)
+
                 # Update Energy Integration
                 self._update_energy(system)
                 
