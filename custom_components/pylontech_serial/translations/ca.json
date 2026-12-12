@@ -49,6 +49,24 @@
             "sys_cell_volt_min": {
                 "name": "Voltatge mínim de cel·la"
             },
+            "sys_cell_volt_max": {
+                "name": "Voltatge màxim de cel·la"
+            },
+            "sys_cell_volt_min": {
+                "name": "Voltatge mínim de cel·la"
+            },
+            "sys_cell_temp_max": {
+                "name": "Temperatura màxima de cel·la"
+            },
+            "sys_cell_temp_min": {
+                "name": "Temperatura mínima de cel·la"
+            },
+            "sys_max_charge_current": {
+                "name": "Corrent màxim de càrrega"
+            },
+            "sys_max_discharge_current": {
+                "name": "Corrent màxim de descàrrega"
+            },
             "sys_cycles": {
                 "name": "Cicles"
             },
@@ -114,6 +132,30 @@
             },
             "bat_cell_volt_min": {
                 "name": "Voltatge mínim de cel·la"
+            },
+            "bat_cell_volt_max": {
+                "name": "Voltatge màxim de cel·la"
+            },
+            "bat_cell_volt_min": {
+                "name": "Voltatge mínim de cel·la"
+            },
+            "bat_cell_temp_max": {
+                "name": "Temperatura màxima de cel·la"
+            },
+            "bat_cell_temp_min": {
+                "name": "Temperatura mínima de cel·la"
+            },
+            "bat_remaining_capacity": {
+                "name": "Capacitat restant"
+            },
+            "bat_volt_state": {
+                "name": "Estat de voltatge"
+            },
+            "bat_curr_state": {
+                "name": "Estat de corrent"
+            },
+            "bat_temp_state": {
+                "name": "Estat de temperatura"
             },
             "bat_soc": {
                 "name": "SOC"

@@ -49,6 +49,24 @@
             "sys_cell_volt_min": {
                 "name": "Min Cell Voltage"
             },
+            "sys_cell_volt_max": {
+                "name": "Max Cell Voltage"
+            },
+            "sys_cell_volt_min": {
+                "name": "Min Cell Voltage"
+            },
+            "sys_cell_temp_max": {
+                "name": "Max Cell Temperature"
+            },
+            "sys_cell_temp_min": {
+                "name": "Min Cell Temperature"
+            },
+            "sys_max_charge_current": {
+                "name": "Max Charge Current"
+            },
+            "sys_max_discharge_current": {
+                "name": "Max Discharge Current"
+            },
             "sys_cycles": {
                 "name": "Cycles"
             },
@@ -114,6 +132,30 @@
             },
             "bat_cell_volt_min": {
                 "name": "Min Cell Voltage"
+            },
+            "bat_cell_volt_max": {
+                "name": "Max Cell Voltage"
+            },
+            "bat_cell_volt_min": {
+                "name": "Min Cell Voltage"
+            },
+            "bat_cell_temp_max": {
+                "name": "Max Cell Temperature"
+            },
+            "bat_cell_temp_min": {
+                "name": "Min Cell Temperature"
+            },
+            "bat_remaining_capacity": {
+                "name": "Remaining Capacity"
+            },
+            "bat_volt_state": {
+                "name": "Voltage State"
+            },
+            "bat_curr_state": {
+                "name": "Current State"
+            },
+            "bat_temp_state": {
+                "name": "Temperature State"
             },
             "bat_soc": {
                 "name": "SOC"
