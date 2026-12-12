@@ -1,7 +1,9 @@
 # Pylontech Serial Integration for Home Assistant
 
+<!-- ha-marketplace:exclude-start -->
 [![Open Marketplace Repository on My HA](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=ArnyminerZ&repository=ha-pylon-integration&category=integration)
 [![Add Integration to My HA](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=pylontech_serial)
+<!-- ha-marketplace:exclude-end -->
 
 Connect your Pylontech US2000/US3000 battery stack directly to Home Assistant using a USB-to-RS232/RS485 cable.
 
@@ -31,6 +33,7 @@ Connect your Pylontech US2000/US3000 battery stack directly to Home Assistant us
 > [!NOTE]
 > **Disclaimer:** this project has been generated mainly by AI. Even though it has been reviewed and tested by a professional programmer, I feel like it's important to disclose this fact.
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
 ### Via the Marketplace (Recommended)
@@ -57,6 +60,7 @@ Starting with Home Assistant **2026.11**, HACS is called the **Marketplace**.
 3. **Copy files**: Copy the `pylontech_serial` folder from `custom_components/` in this repository to your Home Assistant's `custom_components/` folder.
    - Resulting path: `/config/custom_components/pylontech_serial/`
 4. **Restart Home Assistant**: This is crucial for HA to recognize the new component.
+<!-- ha-marketplace:exclude-end -->
 
 ## Configuration
 
