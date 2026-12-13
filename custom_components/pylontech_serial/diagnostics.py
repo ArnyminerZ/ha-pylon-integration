@@ -54,6 +54,7 @@ async def async_get_config_entry_diagnostics(hass: HomeAssistant, entry: ConfigE
         "baud_rate": coordinator.baud_rate,
         "auto_sync_time": coordinator.auto_sync_time,
         "default_capacity_kwh": coordinator.default_capacity,
+        "stored_capacities_kwh": coordinator.stored_capacities,
         "modules_with_info": sorted(coordinator._module_info),
     }
     result["commands"] = build_command_report(coordinator.command_log, secrets)

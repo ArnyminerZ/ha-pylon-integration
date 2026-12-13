@@ -14,7 +14,7 @@ Connect your Pylontech US2000/US3000 battery stack directly to Home Assistant us
 - **Per-Battery Monitoring**: Voltage, Min/Max Cell Voltage, Cell Voltage Difference, Min/Max Cell Temperature, Current, SOC, Remaining Capacity (Ah), Nominal Capacity/Energy, Temperature, Status, and voltage/current/temperature protection states for each module.
 - **Stack Overview**: Lowest and highest cell voltage and temperature across the whole stack, plus the BMS max charge and discharge current limits.
 - **Cell Imbalance**: The Cell Voltage Difference sensors (per battery and for the whole stack) are calculated by the integration as max cell voltage minus min cell voltage, in mV. The BMS does not report this value itself.
-- **Per-Battery Configuration**: Individually tune the capacity of each battery module (Number entity) to accurately compute total stored energy.
+- **Automatic Capacity Detection**: The setup checks that the device is a Pylontech battery and reads each module's capacity, used to compute stored energy.
 - **Diagnostics & Raw Data**: Track system health (SOH), cycle count, firmware version, and view raw serial responses for debugging.
 - **Time Synchronization**: Automatically or manually sync Home Assistant's time with your BMS internal clock.
 - **Custom Commands**: Send arbitrary raw serial commands directly to the BMS using the built-in Home Assistant service.
@@ -75,8 +75,8 @@ Starting with Home Assistant **2026.11**, HACS is called the **Marketplace**.
 6. Configure the Baud Rate (Default 115200) and Poll Interval (Default 15 seconds) if needed.
 7. Click **Submit**.
 
-### Battery Capacity Configuration
-Instead of a global configuration, this integration provides a **Number Entity** for *each* detected battery module. Once the integration is added, navigate to the device page for each module to adjust its capacity (in kWh). New modules default to the nominal energy the module reports itself (e.g. `48V/50AH` = 2.4 kWh); the configured default is only used when the module doesn't report one. Values already saved for existing modules are kept. This ensures that the integration accurately calculates the total stored energy across batteries of different sizes.
+### Battery Capacity
+Nothing to configure: when you add the integration, a progress screen talks to the battery, checks that it is a valid Pylontech device and reads the capacity of each module (e.g. `48V/50AH` = 2.4 kWh). The detected values are saved in the config entry and refreshed from the module on every start; 2.4 kWh is only assumed if a module reports nothing. The old per-module *Capacity* number entities are removed automatically on upgrade.
 
 ### Hardware Configuration
 Ensure your battery DIP switches are configured correctly for communication. For US2000/US3000, **all DIP switches OFF** selects the default baud rate of **115200**.
