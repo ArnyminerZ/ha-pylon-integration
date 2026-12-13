@@ -5,7 +5,8 @@
         },
         "error": {
             "cannot_connect": "Failed to connect to the battery. Check the port and baud rate.",
-            "unknown": "Unexpected error"
+            "unknown": "Unexpected error",
+            "not_pylontech": "The device answered, but it doesn't look like a Pylontech battery. Check the port and that it is the Console port."
         },
         "step": {
             "user": {
@@ -22,7 +23,10 @@
                 "description": "Do you want to set up the Pylontech battery found on {device}?"
             }
         },
-        "flow_title": "{name}"
+        "flow_title": "{name}",
+        "progress": {
+            "probe": "Talking to the battery to check it and read the capacity of each module. This can take a few seconds."
+        }
     },
     "options": {
         "step": {
@@ -38,7 +42,8 @@
         },
         "error": {
             "cannot_connect": "Failed to connect to the battery. Check the port and baud rate.",
-            "unknown": "Unexpected error"
+            "unknown": "Unexpected error",
+            "not_pylontech": "The device answered, but it doesn't look like a Pylontech battery. Check the port and that it is the Console port."
         }
     },
     "entity": {
@@ -184,11 +189,6 @@
         "switch": {
             "auto_sync_time": {
                 "name": "Auto Sync Time on Boot"
-            }
-        },
-        "number": {
-            "battery_capacity": {
-                "name": "Capacity"
             }
         }
     }

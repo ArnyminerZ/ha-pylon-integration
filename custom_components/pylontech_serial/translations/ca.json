@@ -5,7 +5,8 @@
         },
         "error": {
             "cannot_connect": "No s'ha pogut connectar amb la bateria. Comprova el port i la taxa de baud.",
-            "unknown": "Error inesperat"
+            "unknown": "Error inesperat",
+            "not_pylontech": "El dispositiu respon, però no sembla una bateria Pylontech. Comprova el port i que sigui el port Console."
         },
         "step": {
             "user": {
@@ -22,7 +23,10 @@
                 "description": "Vols configurar la bateria Pylontech trobada a {device}?"
             }
         },
-        "flow_title": "{name}"
+        "flow_title": "{name}",
+        "progress": {
+            "probe": "Parlant amb la bateria per comprovar-la i llegir la capacitat de cada mòdul. Pot trigar uns segons."
+        }
     },
     "options": {
         "step": {
@@ -38,7 +42,8 @@
         },
         "error": {
             "cannot_connect": "No s'ha pogut connectar amb la bateria. Comprova el port i la taxa de baud.",
-            "unknown": "Error inesperat"
+            "unknown": "Error inesperat",
+            "not_pylontech": "El dispositiu respon, però no sembla una bateria Pylontech. Comprova el port i que sigui el port Console."
         }
     },
     "entity": {
@@ -184,11 +189,6 @@
         "switch": {
             "auto_sync_time": {
                 "name": "Sincronització Automàtica en Arrancar"
-            }
-        },
-        "number": {
-            "battery_capacity": {
-                "name": "Capacitat"
             }
         }
     }

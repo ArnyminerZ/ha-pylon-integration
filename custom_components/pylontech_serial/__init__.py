@@ -4,15 +4,23 @@ import logging
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant, ServiceCall, SupportsResponse
-from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers import config_validation as cv, entity_registry as er
 import voluptuous as vol
 
-from .const import DOMAIN, CONF_SERIAL_PORT, CONF_BAUD_RATE, CONF_POLL_INTERVAL, CONF_BATTERY_CAPACITY
+from .const import DOMAIN, CONF_SERIAL_PORT, CONF_BAUD_RATE, CONF_POLL_INTERVAL, CONF_MODULES
 from .coordinator import PylontechCoordinator
 
-PLATFORMS = ["sensor", "button", "switch", "number"]
+PLATFORMS = ["sensor", "button", "switch"]
 
 _LOGGER = logging.getLogger(__name__)
+
+def _remove_legacy_capacity_numbers(hass: HomeAssistant, entry: ConfigEntry) -> None:
+    """Capacity is now read from the battery: drop the old manual number entities."""
+    registry = er.async_get(hass)
+    for ent in er.async_entries_for_config_entry(registry, entry.entry_id):
+        if ent.domain == "number" and ent.unique_id.endswith("_capacity"):
+            registry.async_remove(ent.entity_id)
+
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Set up Pylontech Serial from a config entry."""
@@ -21,10 +29,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     port = entry.options.get(CONF_SERIAL_PORT, entry.data.get(CONF_SERIAL_PORT))
     baud = entry.options.get(CONF_BAUD_RATE, entry.data.get(CONF_BAUD_RATE))
     interval = entry.options.get(CONF_POLL_INTERVAL, entry.data.get(CONF_POLL_INTERVAL))
-    # Battery capacity might be in data (old) or options (new)
-    capacity = entry.options.get(CONF_BATTERY_CAPACITY, entry.data.get(CONF_BATTERY_CAPACITY, 2.4))
+    _remove_legacy_capacity_numbers(hass, entry)
 
-    coordinator = PylontechCoordinator(hass, port, baud, interval, capacity)
+    coordinator = PylontechCoordinator(hass, port, baud, interval, entry.data.get(CONF_MODULES))
 
     # Fetch initial data so we have data when entities subscribe
     await coordinator.async_config_entry_first_refresh()

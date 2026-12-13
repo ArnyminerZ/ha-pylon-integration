@@ -7,7 +7,7 @@ from datetime import datetime, timedelta, timezone
 
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
-from .const import DOMAIN
+from .const import DOMAIN, DEFAULT_BATTERY_CAPACITY
 from .structs import PylontechBattery, PylontechSystem
 from .parser import PylontechParser
 
@@ -16,12 +16,15 @@ _LOGGER = logging.getLogger(__name__)
 class PylontechCoordinator(DataUpdateCoordinator):
     """Class to manage fetching data from the Pylontech battery."""
 
-    def __init__(self, hass: HomeAssistant, port, baud_rate, poll_interval, default_capacity):
+    def __init__(self, hass: HomeAssistant, port, baud_rate, poll_interval, stored_capacities=None):
         """Initialize."""
         self.port = port
         self.baud_rate = baud_rate
-        self.default_capacity = default_capacity
-        self.battery_capacities = {}
+        self.default_capacity = DEFAULT_BATTERY_CAPACITY
+        # Capacities detected by the config flow, used until the module answers 'info'
+        self.stored_capacities = {
+            int(k): v for k, v in (stored_capacities or {}).items() if v
+        }
         self.serial = None
         self._lock = threading.Lock()
         
@@ -230,7 +233,7 @@ class PylontechCoordinator(DataUpdateCoordinator):
                 # Update Energy Stored
                 system.energy_stored = 0.0
                 for bat in system.batteries:
-                    cap = self.battery_capacities.get(bat.sys_id, self.default_capacity)
+                    cap = bat.nominal_energy_kwh or self.stored_capacities.get(bat.sys_id, self.default_capacity)
                     bat_energy = cap * (bat.soc / 100.0)
                     bat.energy_stored = round(bat_energy, 3)
                     system.energy_stored += bat_energy
@@ -304,7 +307,3 @@ class PylontechCoordinator(DataUpdateCoordinator):
 
     def set_auto_sync(self, enabled: bool):
         self.auto_sync_time = enabled
-
-    def set_battery_capacity(self, bat_id: int, capacity: float):
-        """Set the configured capacity for a specific battery."""
-        self.battery_capacities[bat_id] = capacity
