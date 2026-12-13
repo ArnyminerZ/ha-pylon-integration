@@ -1,0 +1,6 @@
+time
+@
+Ds3231 2026-12-12 23:11:23
+Command completed successfully
+$$
+pylon>

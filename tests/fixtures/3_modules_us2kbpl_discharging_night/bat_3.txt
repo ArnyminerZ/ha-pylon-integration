@@ -1,0 +1,21 @@
+bat 3
+@
+Battery  Volt     Curr     Tempr    Base State   Volt. State  Curr. State  Temp. State  Coulomb     
+0        3310     -1200    13000    Dischg       Normal       Normal       Normal        79%      37782 mAH
+1        3310     -1200    13000    Dischg       Normal       Normal       Normal        79%      37782 mAH
+2        3311     -1200    13000    Dischg       Normal       Normal       Normal        79%      37782 mAH
+3        3309     -1200    13000    Dischg       Normal       Normal       Normal        79%      37782 mAH
+4        3311     -1200    13000    Dischg       Normal       Normal       Normal        79%      37782 mAH
+5        3312     -1200    12000    Dischg       Normal       Normal       Normal        79%      37782 mAH
+6        3310     -1200    12000    Dischg       Normal       Normal       Normal        79%      37782 mAH
+7        3310     -1200    12000    Dischg       Normal       Normal       Normal        79%      37782 mAH
+8        3309     -1200    12000    Dischg       Normal       Normal       Normal        79%      37782 mAH
+9        3310     -1200    12000    Dischg       Normal       Normal       Normal        79%      37782 mAH
+10       3309     -1200    12000    Dischg       Normal       Normal       Normal        79%      37782 mAH
+11       3311     -1200    12000    Dischg       Normal       Normal       Normal        79%      37782 mAH
+12       3311     -1200    12000    Dischg       Normal       Normal       Normal        79%      37782 mAH
+13       3311     -1200    12000    Dischg       Normal       Normal       Normal        79%      37782 mAH
+14       3309     -1200    12000    Dischg       Normal       Normal       Normal        79%      37782 mAH
+Command completed successfully
+$$
+pylon>

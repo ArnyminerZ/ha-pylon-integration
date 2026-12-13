@@ -1,0 +1,14 @@
+pwr
+@
+Power Volt   Curr   Tempr  Tlow   Thigh  Vlow   Vhigh  Base.St  Volt.St  Curr.St  Temp.St  Coulomb  Time                 B.V.St   B.T.St  
+1     49663  -1106  15000  13000  13000  3310   3312   Dischg   Normal   Normal   Normal   76%      2026-12-12 23:10:00  Normal   Normal  
+2     49664  -1138  17000  13000  13000  3310   3312   Dischg   Normal   Normal   Normal   82%      2026-12-12 23:09:59  Normal   Normal  
+3     49660  -1202  16000  12000  13000  3309   3312   Dischg   Normal   Normal   Normal   79%      2026-12-12 23:09:59  Normal   Normal  
+4     -      -      -      -      -      -      -      Absent   -        -        -        -        -                    -        -       
+5     -      -      -      -      -      -      -      Absent   -        -        -        -        -                    -        -       
+6     -      -      -      -      -      -      -      Absent   -        -        -        -        -                    -        -       
+7     -      -      -      -      -      -      -      Absent   -        -        -        -        -                    -        -       
+8     -      -      -      -      -      -      -      Absent   -        -        -        -        -                    -        -       
+Command completed successfully
+$$
+pylon>
