@@ -28,7 +28,7 @@ class PylontechBatteryEntity(CoordinatorEntity):
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, f"battery_{bat_id}")},
             name=f"Pylontech Module {bat_id}",
-            manufacturer="Pylontech",
+            manufacturer=(info.manufacturer if info and info.manufacturer else "Pylontech"),
             model=(info.model if info and info.model else "US Module"),
             serial_number=info.barcode if info else None,
             sw_version=info.fw_version if info else None,
