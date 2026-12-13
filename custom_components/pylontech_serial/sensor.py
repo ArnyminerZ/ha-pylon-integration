@@ -156,9 +156,6 @@ async def async_setup_entry(
             
             # Module info (Diagnostic, from 'info <id>')
             D = EntityCategory.DIAGNOSTIC
-            entities.append(PylontechBatterySensor(coordinator, unique_id_prefix, bat_id, "model", None, None, "model", entity_category=D))
-            entities.append(PylontechBatterySensor(coordinator, unique_id_prefix, bat_id, "serial", None, None, "barcode", entity_category=D))
-            entities.append(PylontechBatterySensor(coordinator, unique_id_prefix, bat_id, "fw_version", None, None, "fw_version", entity_category=D))
             entities.append(PylontechBatterySensor(coordinator, unique_id_prefix, bat_id, "spec", None, None, "spec", entity_category=D))
             entities.append(PylontechBatterySensor(coordinator, unique_id_prefix, bat_id, "cell_count", None, None, "cell_count", entity_category=D))
             entities.append(PylontechBatterySensor(coordinator, unique_id_prefix, bat_id, "nominal_capacity", "Ah", None, "nominal_capacity_ah", entity_category=D))

@@ -162,17 +162,8 @@
             "bat_cell_count": {
                 "name": "Nombre de Cel·les"
             },
-            "bat_fw_version": {
-                "name": "Versió del Firmware"
-            },
             "bat_spec": {
                 "name": "Especificació"
-            },
-            "bat_serial": {
-                "name": "Codi de Barres"
-            },
-            "bat_model": {
-                "name": "Model"
             },
             "bat_nominal_capacity": {
                 "name": "Capacitat nominal"
