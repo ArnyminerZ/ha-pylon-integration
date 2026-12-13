@@ -14,11 +14,21 @@ PLATFORMS = ["sensor", "button", "switch"]
 
 _LOGGER = logging.getLogger(__name__)
 
-def _remove_legacy_capacity_numbers(hass: HomeAssistant, entry: ConfigEntry) -> None:
-    """Capacity is now read from the battery: drop the old manual number entities."""
+_LEGACY_ENTITIES = (
+    ("number", "_capacity"),  # capacity is read from the battery
+    ("sensor", "_model"),  # now the device model
+    ("sensor", "_serial"),  # now the device serial number
+    ("sensor", "_fw_version"),  # now the device software version
+)
+
+
+def _remove_legacy_entities(hass: HomeAssistant, entry: ConfigEntry) -> None:
+    """Drop entities replaced by device properties or by automatic detection."""
     registry = er.async_get(hass)
     for ent in er.async_entries_for_config_entry(registry, entry.entry_id):
-        if ent.domain == "number" and ent.unique_id.endswith("_capacity"):
+        if "_bat" in ent.unique_id and any(
+            ent.domain == domain and ent.unique_id.endswith(suffix) for domain, suffix in _LEGACY_ENTITIES
+        ):
             registry.async_remove(ent.entity_id)
 
 
@@ -29,7 +39,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     port = entry.options.get(CONF_SERIAL_PORT, entry.data.get(CONF_SERIAL_PORT))
     baud = entry.options.get(CONF_BAUD_RATE, entry.data.get(CONF_BAUD_RATE))
     interval = entry.options.get(CONF_POLL_INTERVAL, entry.data.get(CONF_POLL_INTERVAL))
-    _remove_legacy_capacity_numbers(hass, entry)
+    _remove_legacy_entities(hass, entry)
 
     coordinator = PylontechCoordinator(hass, port, baud, interval, entry.data.get(CONF_MODULES))
 
