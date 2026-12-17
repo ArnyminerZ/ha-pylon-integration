@@ -1,6 +1,6 @@
 import re
 import logging
-from typing import Optional
+from typing import List, Optional
 from datetime import datetime
 from .structs import PylontechSystem, PylontechBattery
 
@@ -112,6 +112,14 @@ class PylontechParser:
         """
         match = re.search(r"\d+%\s+(\d+)\s*mAH", raw_text, re.IGNORECASE)
         return int(match.group(1)) / 1000.0 if match else None
+
+    @staticmethod
+    def parse_bat_cells(raw_text: str) -> Optional[List[float]]:
+        """Parses 'bat <id>' output. Returns per-cell voltages in V (cell order), or None."""
+        cells = {}
+        for m in re.finditer(r"^\s*(\d+)\s+(\d+)\s+-?\d+\s+-?\d+\s+\S+.*?\d+%\s+\d+\s*mAH", raw_text, re.M | re.I):
+            cells[int(m.group(1))] = int(m.group(2)) / 1000.0
+        return [cells[k] for k in sorted(cells)] or None
 
     @staticmethod
     def parse_info(raw_text: str, target: PylontechBattery) -> PylontechBattery:

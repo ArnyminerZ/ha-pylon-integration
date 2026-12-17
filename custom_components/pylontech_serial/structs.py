@@ -21,6 +21,7 @@ class PylontechBattery:
     current_state: Optional[str] = None  # Curr.St column of 'pwr'
     temp_state: Optional[str] = None  # Temp.St column of 'pwr'
     remaining_capacity: Optional[float] = None  # Coulomb (mAH) from 'bat <id>', in Ah
+    cell_voltages: Optional[List[float]] = None  # Per-cell voltages from 'bat <id>' (V), in cell order
 
     # 'info <id>' data, specific to this module
     manufacturer: Optional[str] = None

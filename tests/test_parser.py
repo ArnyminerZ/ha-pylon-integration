@@ -103,3 +103,14 @@ def test_nominal_capacity_from_spec():
     assert (b.nominal_capacity_ah, b.nominal_energy_kwh) == (100.0, 4.8)
     b.spec = "garbage"
     assert b.nominal_capacity_ah is None
+
+
+def test_parse_bat_cells():
+    raw = (
+        "bat 1\r\n@\r\nBattery  Volt     Curr     Tempr    Base State   Volt. State  Curr. State  Temp. State  Coulomb\r\n"
+        "0        3338     -684     14000    Dischg       Normal       Normal       Normal        99%      49060 mAH\r\n"
+        "1        3339     -684     14000    Dischg       Normal       Normal       Normal        99%      49060 mAH\r\n"
+        "Command completed successfully\r\n"
+    )
+    assert PylontechParser.parse_bat_cells(raw) == [3.338, 3.339]
+    assert PylontechParser.parse_bat_cells("nothing") is None

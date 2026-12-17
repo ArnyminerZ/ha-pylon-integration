@@ -155,6 +155,7 @@ class PylontechCoordinator(DataUpdateCoordinator):
                 ser = self._prime_serial_channel()
 
                 bat_capacity = {}
+                bat_cells = {}
 
                 # 1. PWR
                 _LOGGER.debug("Sending 'pwr' command")
@@ -180,6 +181,7 @@ class PylontechCoordinator(DataUpdateCoordinator):
                         raw_data_bat = ser.readall().decode('ascii', errors='ignore')
                         self._record(f"bat_{bat.sys_id}", f"bat {bat.sys_id}", raw_data_bat)
                         bat_capacity[bat.sys_id] = PylontechParser.parse_bat(raw_data_bat)
+                        bat_cells[bat.sys_id] = PylontechParser.parse_bat_cells(raw_data_bat)
                     except (OSError, serialx.SerialException, AssertionError):
                         raise
                     except Exception as e:
@@ -221,6 +223,7 @@ class PylontechCoordinator(DataUpdateCoordinator):
 
                 for bat in system.batteries:
                     bat.remaining_capacity = bat_capacity.get(bat.sys_id)
+                    bat.cell_voltages = bat_cells.get(bat.sys_id)
                     info = self._module_info.get(bat.sys_id)
                     if info:
                         for f in ("manufacturer", "model", "barcode", "fw_version", "hw_version",

@@ -213,6 +213,15 @@ class PylontechBatterySensor(PylontechBatteryEntity, SensorEntity):
         
         self._attr_unique_id = f"{unique_id_prefix}_bat{bat_id}_{suffix}"
         self._attr_translation_key = f"bat_{suffix}"
+        self._expose_cells = suffix == "volt"
+
+    @property
+    def extra_state_attributes(self):
+        if not self._expose_cells or not self.coordinator.data: return None
+        for b in self.coordinator.data.batteries:
+            if b.sys_id == self._bat_id and b.cell_voltages:
+                return {"cell_voltages": b.cell_voltages}
+        return None
 
     @property
     def native_value(self):

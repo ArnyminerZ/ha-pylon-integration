@@ -31,7 +31,7 @@ def build_snapshot(d: Path) -> dict:
     system = PylontechParser.parse_pwr(pwr) if pwr else PylontechSystem(0, 0, 0, 0, 0, 0, 0)
     if pwr:
         snap["modules"] = {
-            str(b.sys_id): {k: v for k, v in asdict(b).items() if k != "raw"} | {"cell_voltage_diff": b.cell_voltage_diff}
+            str(b.sys_id): {k: v for k, v in asdict(b).items() if k not in ("raw", "cell_voltages")} | {"cell_voltage_diff": b.cell_voltage_diff}
             for b in system.batteries
         }
     stat = _read(d, "stat")
@@ -60,6 +60,7 @@ def build_snapshot(d: Path) -> dict:
     for f in sorted(d.glob("bat_*.txt")):
         n = int(re.search(r"bat_(\d+)", f.name).group(1))
         snap.setdefault("remaining_capacity", {})[str(n)] = PylontechParser.parse_bat(f.read_text(errors="ignore"))
+        snap.setdefault("cell_voltages", {})[str(n)] = PylontechParser.parse_bat_cells(f.read_text(errors="ignore"))
     return snap
 
 
