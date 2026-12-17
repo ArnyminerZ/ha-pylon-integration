@@ -213,7 +213,7 @@ class PylontechBatterySensor(PylontechBatteryEntity, SensorEntity):
         
         self._attr_unique_id = f"{unique_id_prefix}_bat{bat_id}_{suffix}"
         self._attr_translation_key = f"bat_{suffix}"
-        self._expose_cells = suffix == "volt"
+        self._expose_cells = suffix == "cell_volt_diff"
 
     @property
     def extra_state_attributes(self):
