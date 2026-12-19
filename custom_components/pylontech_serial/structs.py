@@ -98,9 +98,15 @@ class PylontechSystem:
 
     @property
     def remaining_capacity(self) -> Optional[float]:
-        """Remaining capacity of the whole stack in Ah (modules are in parallel, so it is the sum)."""
-        values = [b.remaining_capacity for b in self.batteries if b.remaining_capacity is not None]
-        return round(sum(values), 3) if values else None
+        """Remaining capacity of the whole stack in Ah (modules are in parallel, so it is the sum).
+
+        None unless every module reported a value, so a failed 'bat' read never
+        shows up as a partial sum (a false drop in the sensor and its statistics).
+        """
+        values = [b.remaining_capacity for b in self.batteries]
+        if not values or any(v is None for v in values):
+            return None
+        return round(sum(values), 3)
 
     @property
     def battery_count(self) -> int:
