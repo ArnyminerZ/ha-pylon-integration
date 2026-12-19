@@ -97,5 +97,11 @@ class PylontechSystem:
         return round((self.cell_voltage_max - self.cell_voltage_min) * 1000)
 
     @property
+    def remaining_capacity(self) -> Optional[float]:
+        """Remaining capacity of the whole stack in Ah (modules are in parallel, so it is the sum)."""
+        values = [b.remaining_capacity for b in self.batteries if b.remaining_capacity is not None]
+        return round(sum(values), 3) if values else None
+
+    @property
     def battery_count(self) -> int:
         return len(self.batteries)

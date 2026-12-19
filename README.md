@@ -12,7 +12,7 @@ Connect your Pylontech US2000/US3000 battery stack directly to Home Assistant us
 - **Home Assistant Native**: No MQTT or Docker containers required.
 - **Energy Dashboard Ready**: Includes calculated Energy (kWh) sensors for proper dashboard Integration.
 - **Per-Battery Monitoring**: Voltage, Min/Max Cell Voltage, Cell Voltage Difference, Min/Max Cell Temperature, Current, SOC, Remaining Capacity (Ah), Nominal Capacity/Energy, Temperature, Status, and voltage/current/temperature protection states for each module.
-- **Stack Overview**: Lowest and highest cell voltage and temperature across the whole stack, plus the BMS max charge and discharge current limits.
+- **Stack Overview**: Lowest and highest cell voltage and temperature across the whole stack, the total Remaining Capacity (Ah, sum of all modules), plus the BMS max charge and discharge current limits.
 - **Cell Imbalance**: The Cell Voltage Difference sensors (per battery and for the whole stack) are calculated by the integration as max cell voltage minus min cell voltage, in mV. The BMS does not report this value itself.
 - **Individual Cell Voltages**: Each battery's Cell Voltage Difference sensor has a `cell_voltages` attribute: a list with the voltage of every cell, in volts, in cell order (e.g. `[3.338, 3.339, ...]`). It comes from the `bat <id>` command the integration already sends, so it adds no extra serial traffic. Use it in templates such as `{{ state_attr('sensor.pylontech_battery_1_cell_voltage_difference', 'cell_voltages') }}` (adjust the entity ID to yours).
 - **Automatic Capacity Detection**: The setup checks that the device is a Pylontech battery and reads each module's capacity, used to compute stored energy.
