@@ -72,6 +72,9 @@
             "sys_energy_out": {
                 "name": "Energy Discharged"
             },
+            "sys_remaining_capacity": {
+                "name": "Remaining Capacity"
+            },
             "sys_energy_stored": {
                 "name": "Stored Energy"
             },

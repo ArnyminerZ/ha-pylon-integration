@@ -72,6 +72,9 @@
             "sys_energy_out": {
                 "name": "Energia Descarregada"
             },
+            "sys_remaining_capacity": {
+                "name": "Capacitat Restant"
+            },
             "sys_energy_stored": {
                 "name": "Energia Emmagatzemada"
             },

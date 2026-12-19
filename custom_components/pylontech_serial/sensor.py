@@ -72,6 +72,13 @@ async def async_setup_entry(
         UnitOfEnergy.KILO_WATT_HOUR, SensorDeviceClass.ENERGY_STORAGE, "energy_stored",
         state_class=SensorStateClass.MEASUREMENT
     ))
+    # Remaining capacity (System, sum of the modules)
+    entities.append(PylontechSystemSensor(
+        coordinator, unique_id_prefix, "sys_remaining_capacity",
+        "Ah", None, "remaining_capacity",
+        state_class=SensorStateClass.MEASUREMENT,
+        precision=1
+    ))
     # SOH (System)
     entities.append(PylontechSystemSensor(
         coordinator, unique_id_prefix, "sys_soh", 
